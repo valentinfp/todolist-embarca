@@ -14,7 +14,7 @@ module Api
 
         render json: @task.to_json, status: :ok
       rescue
-        render json: {message: @task.errors}, status: :unprocessable_entity
+        render json: { message: @task.errors }, status: :unprocessable_entity
       end
 
       def create
@@ -22,7 +22,7 @@ module Api
 
         render json: task.to_json, status: :ok
       rescue StandardError => e
-        render json: {message: e.message }, status: :unprocessable_entity
+        render json: { message: e.message }, status: :unprocessable_entity
       end
 
       def destroy
