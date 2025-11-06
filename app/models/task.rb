@@ -1,6 +1,6 @@
 class Task < ApplicationRecord
   validates :title, presence: true
-  # validate :finish_date_cannot_be_in_the_past
+  validate :finish_date_cannot_be_in_the_past
 
   before_create :set_status_as_pending
   before_save :check_status
@@ -8,11 +8,11 @@ class Task < ApplicationRecord
   STATUS_OPTIONS = %w[pending finished]
   enum :status, STATUS_OPTIONS
 
-  # def finish_date_cannot_be_in_the_past
-  #   return if finish_date.blank?
+  def finish_date_cannot_be_in_the_past
+    return if finish_date.blank?
 
-  #   errors.add(:finish_date, "Cannot be in the past") if finish_date < DateTime.now
-  # end
+    errors.add(:finish_date, "Cannot be in the past") if finish_date < DateTime.now
+  end
 
   private
 
